@@ -12,6 +12,12 @@ description: "Description courte de l'eBook"
 # Le nom du fichier généré (sans extension)
 output_filename: "ebook"        # → output/ebook.epub
 
+# ── Identifiant unique de l'eBook ────────────────────────────
+# Généré automatiquement au premier build, ne pas modifier ensuite.
+# Permet à la liseuse de reconnaître les mises à jour comme une
+# révision du même livre plutôt que d'en créer un nouveau.
+uuid: ""
+
 # ── Format EPUB ──────────────────────────────────────────────
 epub_version: 3                 # 2 ou 3 (3 recommandé, supporté par tous les Kindle récents)
 

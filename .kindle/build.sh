@@ -23,6 +23,9 @@ success() { echo -e "${GREEN}[OK]${NC}    $*"; }
 warn()    { echo -e "${YELLOW}[WARN]${NC}  $*"; }
 error()   { echo -e "${RED}[ERROR]${NC} $*" >&2; exit 1; }
 
+# ── Modules lib/ ─────────────────────────────────────────────
+source "$SCRIPT_DIR/lib/uuid.sh"
+
 # ── Options ─────────────────────────────────────────────────
 BUILD_PDF=false
 SEND_TO_KINDLE=false
@@ -74,6 +77,9 @@ KINDLE_EMAIL=$(read_yaml "kindle_email")
 OUTPUT_EPUB="$OUTPUT_DIR/${OUTPUT_STEM}.epub"
 OUTPUT_PDF="$OUTPUT_DIR/${OUTPUT_STEM}.pdf"
 
+# ── UUID ──────────────────────────────────────────────────────
+ensure_uuid "$CONFIG"
+
 # ── Lecture du manifest.yaml ─────────────────────────────────
 info "Lecture du manifest..."
 INPUT_FILES=()
@@ -111,6 +117,7 @@ PANDOC_ARGS=(
   --metadata "title=$TITLE"
   --metadata "author=$AUTHOR"
   --metadata "lang=$LANG"
+  --metadata "identifier=urn:uuid:$UUID"
   --highlight-style "${HIGHLIGHT:-pygments}"
   --epub-chapter-level 2
   --split-level=1
