@@ -121,6 +121,7 @@ jobs:
             .kindle/output/${{ steps.config.outputs.stem }}.epub
             .kindle/output/${{ steps.config.outputs.stem }}.pdf
           generate_release_notes: true
+          if-no-files-found: warn
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
