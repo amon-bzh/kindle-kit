@@ -12,7 +12,7 @@ with open(path) as f:
     for line in f:
         m = re.match(r'^uuid:\s*"?([^"#\n]*)"?\s*$', line)
         if m:
-            val = m.group(1).strip().strip('"')
+            val = m.group(1).strip()
             print(val)
             break
 PYEOF
