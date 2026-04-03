@@ -25,6 +25,7 @@ error()   { echo -e "${RED}[ERROR]${NC} $*" >&2; exit 1; }
 
 # ── Modules lib/ ─────────────────────────────────────────────
 source "$SCRIPT_DIR/lib/uuid.sh"
+source "$SCRIPT_DIR/lib/cover.sh"
 
 # ── Options ─────────────────────────────────────────────────
 BUILD_PDF=false
@@ -80,6 +81,12 @@ OUTPUT_PDF="$OUTPUT_DIR/${OUTPUT_STEM}.pdf"
 # ── UUID ──────────────────────────────────────────────────────
 ensure_uuid "$CONFIG"
 
+# ── Couverture ────────────────────────────────────────────────
+REPO_NAME=$(basename "$REPO_ROOT")
+BUILD_TIMESTAMP=$(date '+%d/%m/%Y %H:%M')
+COVER="$SCRIPT_DIR/cover.png"
+generate_cover "$COVER" "$TITLE" "$AUTHOR" "$REPO_NAME" "$BUILD_TIMESTAMP"
+
 # ── Lecture du manifest.yaml ─────────────────────────────────
 info "Lecture du manifest..."
 INPUT_FILES=()
@@ -127,7 +134,6 @@ PANDOC_ARGS=(
 [[ "$TOC" == "true" ]] && PANDOC_ARGS+=(--toc --toc-depth="${TOC_DEPTH:-3}")
 
 # Image de couverture (optionnelle)
-COVER="$SCRIPT_DIR/cover.png"
 [[ -f "$COVER" ]] && PANDOC_ARGS+=(--epub-cover-image="$COVER")
 
 # Fichier de métadonnées (optionnel)
