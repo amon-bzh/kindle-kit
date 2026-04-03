@@ -113,6 +113,7 @@ PANDOC_ARGS=(
   --metadata "lang=$LANG"
   --highlight-style "${HIGHLIGHT:-pygments}"
   --epub-chapter-level 2
+  --split-level=1
 )
 
 # Table des matières
