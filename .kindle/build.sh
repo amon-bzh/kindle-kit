@@ -131,7 +131,6 @@ PANDOC_ARGS=(
   --metadata "lang=$LANG"
   --metadata "identifier=urn:uuid:$UUID"
   --highlight-style "${HIGHLIGHT:-pygments}"
-  --epub-chapter-level 2
   --split-level=1
 )
 
