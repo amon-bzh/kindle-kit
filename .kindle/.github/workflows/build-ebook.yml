@@ -148,7 +148,7 @@ jobs:
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: ${{ steps.config.outputs.stem }}
-          body: "eBook généré par kindle-kit — ${{ github.ref_name }}"
+          body: "eBook généré par kindle-kit — ${{ github.ref_name }} (${{ runner.name }})"
           to: ${{ secrets.KINDLE_EMAIL }}
           from: "GitHub Actions <${{ secrets.SMTP_USERNAME }}>"
           attachments: .kindle/output/${{ steps.config.outputs.stem }}.epub
