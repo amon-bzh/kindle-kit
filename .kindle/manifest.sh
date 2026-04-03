@@ -111,6 +111,7 @@ if [[ "$MODE" == "interactive" ]]; then
   echo ""
 
   TMPFILE=$(mktemp)
+  trap 'rm -f "$TMPFILE"' EXIT
   # fzf reçoit les chemins relatifs pour l'affichage, on reconstitue les absolus
   find_md_files \
     | sed "s|$REPO_ROOT/||" \
@@ -138,6 +139,7 @@ if [[ "$MODE" == "interactive" ]]; then
 # ── Mode auto-discover ───────────────────────────────────────
 elif [[ "$MODE" == "auto" ]]; then
   TMPFILE=$(mktemp)
+  trap 'rm -f "$TMPFILE"' EXIT
 
   info "Parcours récursif de $REPO_ROOT..."
 
