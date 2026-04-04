@@ -75,6 +75,7 @@ Le kit est entièrement contenu dans `.kindle/` :
 ## Gotchas Pandoc (Pandoc 3.x)
 
 - Utiliser `--split-level=1` pour la navigation Kindle — **ne pas combiner avec `--epub-chapter-level`** (remplacé dans Pandoc 3.x, valeurs contradictoires)
+- Utiliser `--syntax-highlighting` — `--highlight-style` est déprécié depuis Pandoc 3.x
 - HTML standalone : utiliser `--embed-resources` — `--self-contained` est déprécié depuis Pandoc 2.19
 - Version figée dans le workflow CI : `3.1.11` — ne pas mettre à jour sans tester
 
