@@ -115,6 +115,43 @@ done < "$MANIFEST"
 [[ ${#INPUT_FILES[@]} -eq 0 ]] && error "Aucun fichier valide dans le manifest."
 info "${#INPUT_FILES[@]} fichier(s) à compiler."
 
+# ── Vérification Markdown : ligne vide avant les listes ──────
+info "Vérification du Markdown..."
+LIST_WARNINGS=$(python3 - "${INPUT_FILES[@]}" <<'EOF'
+import sys, re
+
+issues = []
+for filepath in sys.argv[1:]:
+    with open(filepath) as f:
+        lines = f.readlines()
+    in_code = False
+    for i, line in enumerate(lines):
+        stripped = line.rstrip('\n')
+        if re.match(r'^```|^~~~', stripped):
+            in_code = not in_code
+        if in_code or i == 0:
+            continue
+        prev = lines[i - 1].rstrip('\n')
+        is_list = re.match(r'^[-*] |\d+\. ', stripped)
+        prev_blank  = prev == ''
+        prev_list   = re.match(r'^[-*] |\d+\. ', prev)
+        prev_fence  = re.match(r'^```|^~~~', prev)
+        prev_heading = re.match(r'^#+\s', prev)
+        if is_list and not prev_blank and not prev_list and not prev_fence and not prev_heading:
+            issues.append(f"{filepath}:{i + 1}")
+
+for loc in issues:
+    print(loc)
+EOF
+)
+
+if [[ -n "$LIST_WARNINGS" ]]; then
+  warn "Ligne vide manquante avant une liste (risque de fusion par Pandoc) :"
+  while IFS= read -r loc; do
+    warn "  → $loc"
+  done <<< "$LIST_WARNINGS"
+fi
+
 # ── Création du dossier output ───────────────────────────────
 mkdir -p "$OUTPUT_DIR"
 
